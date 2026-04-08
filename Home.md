@@ -34,6 +34,7 @@ Firstly the RNA seq reads will be compared to the assembled genome which is call
 
 A differential expression analysis will be done base on the result of these tests to identify differences in the transcriptome when the moss cells that were under heat related stress and the control cells.  
 
+## Analysis summary
 
 The table below summarizes all analyses to be performed during the project and briefly explains why each is needed. It also contains information about the data required for each analysis, an approximation of the running time, and whether the analysis is mandatory. I have also added some buffer time to each analysis to ensure it is finished within the specified timeframe.  
 | Analysis| Type | Purpose | Software| Running Time| Mandatory/Optional|
