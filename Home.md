@@ -2,15 +2,47 @@
 The aim of this project is to assemble a part of the Niphotrichum japonicum genome, specifically chromosome 3. This will be done using raw data collected in the study performed by Xuping Zhou et al (2023).With the constructed genome I want to get insights about what genomic characteristics make it resilient to heat related stress.
 
 # Analysis and Softwares
-The table below summarises all analyses to be performed during the project and short as to why it is needed. It also contains information about what data each analysis uses, an approximation of the running time as well as if the analysis is manatory or not. 
-(added som buffert time extra on each analysis) 
+## Preprocessing 
+
+Before the assembly the different reads will be trimmed and a quality check will be done both before and after the preprocessing step. The quality control will be done using the software FastQC and the trimming will be done using Trimmomatic.  
+
+## Genome Assembly
+Chromosome 3 will be assembled using a combination of Illumina short reads and Nanopore long reads, followed by scaffolding with Hi-C data. The Nanopore long reads will be assembled first using the software Flye to obtain a high-quality initial assembly. Flye is a versatile tool capable of assembling genomes ranging from small prokaryotes to large eukaryotes. A long-read assembly is essential for capturing the overall structure of the genome and creating large contigs (Logsdon et al., 2020). Subsequently, these contigs will be polished using Illumina short reads to capture details missed by the long-read assembly. This will be performed using the software Pilon, which is effective at identifying and correcting inconsistencies between the short-read input and the mapped contigs.
+
+## Scaffolding 
+
+The generated and polished contigs will be scaffolded into a continuous chromosome sequence using HiC data. The scaffolding will be performed using the software Yahs.
+
+## Genome Masking - lägg till mer varför, vad är det bra för
+
+To detect and mask repetitive sequences in the genome to accurately annotate genes in the genome the software RepeatMasker will be used.  
+
+## Genome Masking 
+
+To detect and mask repetitive sequences in the genome to accurately annotate genes in the genome the software RepeatMasker will be used.  
+
+## Evaluation 
+
+The assembly will be evaluated using the software BUSCO which is used to assess how complete the assembled chromosome is based on evolutionary conserved genes. It gives an estimate of how complete the genome is based on expected gene content. Quast is used to evalueat the newly assembled chromosome which can be done without a reference genome. 
+
+## Annotation 
+After the assembly assessment the chromosome will be annotated both structural and functional. For the structural annotation BREAKER3 will be used and for the functional annotation EggNOGmapper will be used.  
+
+## Differential expression analysis  
+
+Firstly the RNA seq reads will be compared to the assembled genome which is called mapping and this will be done using STAR. Then featureCounts will be used to quantify the expression levels by counting the number of reads that map to each specific gene. 
+
+A differential expression analysis will be done base on the result of these tests to identify differences in the transcriptome when the moss cells that were under heat related stress and the control cells.  
+
+
+The table below summarizes all analyses to be performed during the project and briefly explains why each is needed. It also contains information about the data required for each analysis, an approximation of the running time, and whether the analysis is mandatory. I have also added some buffer time to each analysis to ensure it is finished within the specified timeframe.  
 | Analysis| Type | Purpose | Software| Running Time| Mandatory/Optional|
 | :--- | :---: |:---: | :---: | :---:| :---: |
 |Read Quality Control | Illumina | Check the quality of the short reads | FastQC | ~30 min (1 core)| Mandatory |
 |Short reads preprocessing| Illumina | Remove adapters and low quality basecalls | Trimmomatic | ~ 2h (1 core)| Mandatory|
 |DNA assembly| Nanopore |  | Flye | ~ 55h (1 core) (27 med två cores?)|Mandatory|
 |DNA assembly| Illumina| Polish the long read assembly | Pilon | ~ 30h (2 cores)|Mandatory|
-|Assembly Scaffolding|Polished contigs| Scaffold the assembly to create one coherent sequence/contig| Yahs | ~ 5h (2h (4 cores) (4 med 2 cores?)|Optional|
+|Assembly Scaffolding|HiC data| Scaffold the assembly to create one coherent sequence/contig| Yahs | ~ 5h (2h (4 cores) (4 med 2 cores?)|Optional|
 |Genome Masking|Polished contigs| Detect and mask repetitive sequences in the genome to accurately annotate genes in the genome | RepeatMasker | ~ 10h (2 cores)|Mandatory|
 |Assembly Evaluation|Generated Genome Assembly| Evaluate how good the genome assembly is | Quast | ~ 30 min (1 core)|Mandatory|
 |Assembly Evaluation|Generated Genome Assembly| Compare the assembled gene content compared to known evolutionarily conserved genes - estimates completness| BUSCO | ~ ?? min|Mandatory|
