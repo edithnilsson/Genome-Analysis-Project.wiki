@@ -15,6 +15,8 @@ The aim of this project is to assemble a part of the Niphotrichum japonicum geno
 |Assembly Evaluation|Generated Genome Assembly| Compare the assembled gene content compared to known evolutionarily conserved genes - estimates completness| BUSCO | ~ ?? min|Mandatory|
 |Genome Annotation|Generated Genome Assembly|Structural annotation of genome| BRAKER3 | ~ 30h (1 core) (15 med två cores?)|Mandatory|
 |Genome Annotation|Generated Genome Assembly|Functional annotation of genome| EggNOGmapper | ~ 20h (1 core) (10 med två cores?)|Mandatory|
+|RNA mapping|RNA-seq|RNA-seq is mapped to tell which genes are active, how they’re structured, and how much they’re expressed |STAR| ~ 1h (8 cores) (4 med två cores?)|Mandatory|
+|Differential Expression|RNA-seq map|Translate the RNA-seq map to how much each gene is expressed| featureCounts | ~ 16h (1 core) (6 RNA samples?)|Mandatory|
 
 
 
