@@ -1,5 +1,11 @@
-# Aim 
+# Introduction
 The aim of this project is to assemble a part of the Niphotrichum japonicum genome, specifically chromosome 3. This will be done using raw data collected in the study performed by Xuping Zhou et al (2023).With the constructed genome I want to get insights about what genomic characteristics make it resilient to heat related stress.
+## Goals
+* Assemble chromosome 3 of the Niphotrichum japonicum genome
+* Annotate the assenmbled chromosome
+* Evaluate the assembly
+* Mapp RNA-seq against the assembled genome 
+* Perform a Differntial expression analysis and identify genes that is over- or underexpressed during heat related stress 
 
 # Analysis and Softwares
 ## Preprocessing 
