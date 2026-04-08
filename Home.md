@@ -4,7 +4,7 @@ The aim of this project is to assemble a part of the Niphotrichum japonicum geno
 #Analysis and Softwares
 | Analysis| Method/Data type | Purpose | Method/Data type | Software| Running Time| Mandatory/Optional|
 | :--- | :---: | ---: | ---: | ---: | ---: | ---: |
-|Pre| Genomic | Klar |  | | | |
+|Read Quality Control |  |  |  | FastQC | ~10 min | Mandatory |
 |Pre| Genomic | Klar |  | | | |
 |Pre| Genomic | Klar |  | | | |
 
