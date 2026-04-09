@@ -9,6 +9,9 @@ The aim of this project is to assemble a part of the Niphotrichum japonicum geno
 
 # Analysis and Softwares
 ## Workflow
+
+<img src="https://github.com/user-attachments/assets/61f8aa63-af17-4814-a969-10d9d8c58a6d" width="375">
+
 ## Preprocessing 
 
 Before the assembly the different reads will be trimmed and a quality check will be done both before and after the preprocessing step. The quality control will be done using the software FastQC and the trimming will be done using Trimmomatic.  
@@ -29,7 +32,7 @@ The assembly will be evaluated using the software BUSCO which is used to assess 
 To detect and mask repetitive sequences in the genome to accurately annotate genes in the genome the software RepeatMasker will be used.
  
 ## Annotation 
-After the assembly assessment the chromosome will be annotated both structural and functional. For the structural annotation BREAKER3 will be used and for the functional annotation EggNOGmapper will be used.  
+After the assembly assessment the chromosome will be annotated both structural and functional. For the structural annotation BREAKER3 will be used and for the functional annotation EggNOGmapper will be used. Before the structural annotation RNA seq will be mapped against the assembled and polished genome using STAR. This output will then be the basis of the structural annotation. 
 
 ## Differential expression analysis  
 
@@ -42,19 +45,21 @@ A differential expression analysis will be done base on the result of these test
 The table below summarizes all analyses to be performed during the project and briefly explains why each is needed. It also contains information about the data required for each analysis, an approximation of the running time, and whether the analysis is mandatory. I have also added some buffer time to each analysis to ensure it is finished within the specified timeframe.  
 | Analysis| Type | Purpose | Software| Running Time| Mandatory/Optional|
 | :--- | :---: |:---: | :---: | :---:| :---: |
-|Read Quality Control | Illumina | Check the quality of the short reads | FastQC | ~30 min (1 core)| Mandatory |
+|Read Quality Control | Illumina | Check the quality of the short reads| FastQC | ~30 min (1 core)| Mandatory |
 |Short reads preprocessing| Illumina | Remove adapters and low quality basecalls | Trimmomatic | ~ 2h (1 core)| Mandatory|
-|DNA assembly| Nanopore | Assemble long read contigs | Flye | ~ 55h (1 core) (27 med två cores?)|Mandatory|
+|DNA assembly| Nanopore | Assemble long read contigs | Flye | ~ 55h (1 core)|Mandatory|
 |DNA assembly| Long read assembly | Mapp Illumina short read agaist long read assembly | BWA| ~ 2h (2 cores) | Mandatory|
 |DNA assembly| Illumina| Polish the long read assembly | Pilon | ~ 30h (2 cores)|Mandatory|
 |Assembly Scaffolding|HiC data| Scaffold the assembly to create one coherent sequence/contig| Yahs | ~ 2h (4 cores)|Optional|
+|Read Quality Control | RNA seq data | Check the quality of the RNA seq| FastQC | ~30 min (1 core)| Mandatory |
+|Short reads preprocessing|  RNA seq data | Remove adapters and low quality basecalls | Trimmomatic | ~ 2h (1 core)| Mandatory|
 |Genome Masking|Polished contigs| Detect and mask repetitive sequences in the genome to accurately annotate genes in the genome | RepeatMasker | ~ 10h (2 cores)|Mandatory|
-|Assembly Evaluation|Generated Genome Assembly| Evaluate how good the genome assembly is | Quast | ~ 30 min (1 core)|Mandatory|
-|Assembly Evaluation|Generated Genome Assembly| Compare the assembled gene content compared to known evolutionarily conserved genes - estimates completness| BUSCO | ~ ?? min|Mandatory|
+|Assembly Evaluation|Polished assembly| Evaluate how good the genome assembly is | Quast | ~ 30 min (1 core)|Mandatory|
+|Assembly Evaluation|Polished assembly| Compare the assembled gene content compared to known evolutionarily conserved genes - estimates completness| BUSCO | NA |Mandatory|
+|RNA mapping|RNA-seq|RNA-seq is mapped to tell which genes are active, how they’re structured, and how much they’re expressed |STAR| ~ 1h (8 cores)|Mandatory|
 |Genome Annotation|Generated Genome Assembly|Structural annotation of genome| BRAKER3 | ~ 30h (1 core) |Mandatory|
 |Genome Annotation|Generated Genome Assembly|Functional annotation of genome| EggNOGmapper | ~ 20h (1 core) |Mandatory|
-|RNA mapping|RNA-seq|RNA-seq is mapped to tell which genes are active, how they’re structured, and how much they’re expressed |STAR| ~ 1h (8 cores)|Mandatory|
-|Differential Expression|RNA-seq map|Translate the RNA-seq map to how much each gene is expressed| featureCounts | ~ 16h (1 core) (6 RNA samples?)|Mandatory|
+|Read Counting |RNA-seq map|Translate the RNA-seq map to how much each gene is expressed| featureCounts | ~ 16h per 6 RNA samples (1 core)|Mandatory|
 
 # Timeframe & Checkpoints
 The time frame of the project is between 27/3 – 26/5.  
@@ -65,19 +70,21 @@ I have made sure to have some extra time towards the end incase some activities 
 | Start Date|End Date|Activity | Software | Running Time| 
 | :--- | :---: |:---: | :---: |:---: |
 | 6/4 |10/4 |Project Plan| NA | NA |
-| 10/4 | 12/4|Read Quality Control| FastQC |~30 min (1 core)|
-| 10/4 | 12/4|Read Quality Control| Trimomatic |~2h (1 core)|
-| 13/4 | 16/4|Genome Assembly| Flye |~55h (1 core)|
-| 15/4 | 18/4|Genome Polishing| BWA, Pilon |~ 2 + 30h (2 cores)|
-| 19/4 | 21/4|Genome Masking| RepeatMasker |~10h (2 cores)|
-| 21/4 | 23/4|Assembly Evaluation| Quast |~30 min (1 core)|
-| 21/4 | 25/4|Assembly Evaluation| BUSCO |~ ?? (? core)|
-| 27/4 | 30/4|Annotation| BRAKER3 |~ 30h (1 core)|
-| 3/5 | 5/5|Annotation| eggNOGmapper |~ 20h (1 core)|
-| 5/5 | 7/5|Mapping| STAR |~ 1h (8 cores)|
-| 8/5 | 10/5|Differential Expression| featureCounts |~ 16h per 6 RNA samples (1 cores)|
-| 11/5 | 12/5|Differential Expression Analysis | DeSeq2 (R package) |~ few minutes|
-| 13/5 | 15/5|Assembly Scaffolding | Yahs |?? 2h (8cores)|
+| 10/4 | 15/4|Genome Assembly| Flye |~ 55h (1 core)|
+| 10/4 | 15/4|Read Quality Control| FastQC |~ 30 min (1 core)|
+| 10/4 | 15/4|Read Quality Control| Trimomatic |~ 2h (1 core)|
+| 10/4 | 15/4|Read Quality Control| FastQC |~ 30 min (1 core)|
+| 15/4 | 16/4|DNA Mapping| BWA |~ 2 h (2 core)|
+| 16/4 | 18/4|Genome Polishing| Pilon |~ 30h (2 cores)|
+| 20/4 | 22/4|Genome Masking| RepeatMasker |~ 10h (2 cores)|
+| 21/4 | 24/4|Mapping| STAR |~ 1h (8 cores)|
+| 21/4 | 23/4|Assembly Evaluation| Quast |~ 30 min (1 core)|
+| 22/4 | 25/4|Assembly Evaluation| BUSCO |NA)|
+| 24/4 | 27/4|Annotation| BRAKER3 |~ 30h (1 core)|
+| 28/5 | 5/5|Annotation| eggNOGmapper |~ 20h (1 core)|
+| 5/5 | 8/5|Read Count| featureCounts |~ 16h per 6 RNA samples (1 cores)|
+| 8/5 | 11/5|Differential Expression Analysis | DeSeq2 (R package) |~ few minutes|
+| 13/5 | 15/5|Assembly Scaffolding | Yahs | ~ 2h (4cores)|
 | 16/5 | 20/5|Update and polish wiki|   |   |
 |  |26/5 |Project Presentation|   |   |
 
