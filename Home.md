@@ -62,7 +62,7 @@ The table below summarizes all analyses to be performed during the project and b
 Är det möjligt att korta ned tiden genom att lägga till cores? typ för FLYE? 
 
 | Start Date|End Date|Activity | Software | Running Time| 
-| :--- | :---: |:---: | :---: |
+| :--- | :---: |:---: | :---: |:---: |
 | 6/4 |10/4 |Project Plan| NA | NA |
 | 10/4 | 12/4|Read Quality Control| FastQC |~30 min (1 core)|
 | 10/4 | 12/4|Read Quality Control| Trimomatic |~2h (1 core)|
