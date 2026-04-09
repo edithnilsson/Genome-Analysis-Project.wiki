@@ -83,9 +83,16 @@ I have made sure to have some extra time towards the end incase some activities 
 | 16/5 | 20/5|Update and polish wiki|   |   |
 |  |26/5 |Project Presentation|   |   |
 
+Based on the timetable above I have identified some time bottlenecks. 
+* Long read assembly with Flye (~55h)
+* Shot read polish (~30h) 
+* Structural Annotation (~30h)
+* Functional Annotation (~20h)
+* Differential Expression (~ 16h per 6 RNA samples)
 
+# Data management plan
 
-
+## Data organisation
 
 
 
