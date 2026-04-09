@@ -8,6 +8,7 @@ The aim of this project is to assemble a part of the Niphotrichum japonicum geno
 * Perform a Differntial expression analysis and identify genes that is over- or underexpressed during heat related stress 
 
 # Analysis and Softwares
+## Flowchart
 ## Preprocessing 
 
 Before the assembly the different reads will be trimmed and a quality check will be done both before and after the preprocessing step. The quality control will be done using the software FastQC and the trimming will be done using Trimmomatic.  
