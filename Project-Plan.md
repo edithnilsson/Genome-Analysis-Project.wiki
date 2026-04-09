@@ -8,30 +8,26 @@ The aim of this project is to assemble a part of the Niphotrichum japonicum geno
 * Perform a Differntial expression analysis and identify genes that is over- or underexpressed during heat related stress 
 
 # Analysis and Softwares
-## Flowchart
+## Workflow
 ## Preprocessing 
 
 Before the assembly the different reads will be trimmed and a quality check will be done both before and after the preprocessing step. The quality control will be done using the software FastQC and the trimming will be done using Trimmomatic.  
 
 ## Genome Assembly
-Chromosome 3 will be assembled using a combination of Illumina short reads and Nanopore long reads, followed by scaffolding with Hi-C data. The Nanopore long reads will be assembled first using the software Flye to obtain a high-quality initial assembly. Flye is a versatile tool capable of assembling genomes ranging from small prokaryotes to large eukaryotes. A long-read assembly is essential for capturing the overall structure of the genome and creating large contigs (Logsdon et al., 2020). Subsequently, these contigs will be polished using Illumina short reads to capture details missed by the long-read assembly. This will be performed using the software Pilon, which is effective at identifying and correcting inconsistencies between the short-read input and the mapped contigs.
+Chromosome 3 will be assembled using a combination of Illumina short reads and Nanopore long reads, followed by scaffolding with Hi-C data. The Nanopore long reads will be assembled first using the software Flye to obtain a high-quality initial assembly. Flye is a versatile tool capable of assembling genomes ranging from small prokaryotes to large eukaryotes. A long-read assembly is essential for capturing the overall structure of the genome and creating large contigs (Logsdon et al., 2020). Illumina short reads capture details missed by the long reads , this will be used to polish the long read assembly. The Illumina short reads will be mapped against the long read assembly using the software BWA. Based on the BWA output file the long read assembly will be polished with the Pilon software, which is effective at identifying and correcting inconsistencies between the short-read input and the mapped contigs.
 
 ## Scaffolding 
 
 The generated and polished contigs will be scaffolded into a continuous chromosome sequence using HiC data. The scaffolding will be performed using the software Yahs.
-
-## Genome Masking - lägg till mer varför, vad är det bra för
-
-To detect and mask repetitive sequences in the genome to accurately annotate genes in the genome the software RepeatMasker will be used.  
-
-## Genome Masking 
-
-To detect and mask repetitive sequences in the genome to accurately annotate genes in the genome the software RepeatMasker will be used.  
-
+   
 ## Evaluation 
 
 The assembly will be evaluated using the software BUSCO which is used to assess how complete the assembled chromosome is based on evolutionary conserved genes. It gives an estimate of how complete the genome is based on expected gene content. Quast is used to evalueat the newly assembled chromosome which can be done without a reference genome. 
 
+## Genome Masking - lägg till mer varför, vad är det bra för
+
+To detect and mask repetitive sequences in the genome to accurately annotate genes in the genome the software RepeatMasker will be used.
+ 
 ## Annotation 
 After the assembly assessment the chromosome will be annotated both structural and functional. For the structural annotation BREAKER3 will be used and for the functional annotation EggNOGmapper will be used.  
 
@@ -48,15 +44,16 @@ The table below summarizes all analyses to be performed during the project and b
 | :--- | :---: |:---: | :---: | :---:| :---: |
 |Read Quality Control | Illumina | Check the quality of the short reads | FastQC | ~30 min (1 core)| Mandatory |
 |Short reads preprocessing| Illumina | Remove adapters and low quality basecalls | Trimmomatic | ~ 2h (1 core)| Mandatory|
-|DNA assembly| Nanopore |  | Flye | ~ 55h (1 core) (27 med två cores?)|Mandatory|
+|DNA assembly| Nanopore | Assemble long read contigs | Flye | ~ 55h (1 core) (27 med två cores?)|Mandatory|
+|DNA assembly| Long read assembly | Mapp Illumina short read agaist long read assembly | BWA| ~ 2h (2 cores) | Mandatory|
 |DNA assembly| Illumina| Polish the long read assembly | Pilon | ~ 30h (2 cores)|Mandatory|
-|Assembly Scaffolding|HiC data| Scaffold the assembly to create one coherent sequence/contig| Yahs | ~ 2h (4 cores) (4 med 2 cores?)|Optional|
+|Assembly Scaffolding|HiC data| Scaffold the assembly to create one coherent sequence/contig| Yahs | ~ 2h (4 cores)|Optional|
 |Genome Masking|Polished contigs| Detect and mask repetitive sequences in the genome to accurately annotate genes in the genome | RepeatMasker | ~ 10h (2 cores)|Mandatory|
 |Assembly Evaluation|Generated Genome Assembly| Evaluate how good the genome assembly is | Quast | ~ 30 min (1 core)|Mandatory|
 |Assembly Evaluation|Generated Genome Assembly| Compare the assembled gene content compared to known evolutionarily conserved genes - estimates completness| BUSCO | ~ ?? min|Mandatory|
-|Genome Annotation|Generated Genome Assembly|Structural annotation of genome| BRAKER3 | ~ 30h (1 core) (15 med två cores?)|Mandatory|
-|Genome Annotation|Generated Genome Assembly|Functional annotation of genome| EggNOGmapper | ~ 20h (1 core) (10 med två cores?)|Mandatory|
-|RNA mapping|RNA-seq|RNA-seq is mapped to tell which genes are active, how they’re structured, and how much they’re expressed |STAR| ~ 1h (8 cores) (30 min med två cores?)|Mandatory|
+|Genome Annotation|Generated Genome Assembly|Structural annotation of genome| BRAKER3 | ~ 30h (1 core) |Mandatory|
+|Genome Annotation|Generated Genome Assembly|Functional annotation of genome| EggNOGmapper | ~ 20h (1 core) |Mandatory|
+|RNA mapping|RNA-seq|RNA-seq is mapped to tell which genes are active, how they’re structured, and how much they’re expressed |STAR| ~ 1h (8 cores)|Mandatory|
 |Differential Expression|RNA-seq map|Translate the RNA-seq map to how much each gene is expressed| featureCounts | ~ 16h (1 core) (6 RNA samples?)|Mandatory|
 
 # Timeframe & Checkpoints
@@ -71,7 +68,7 @@ I have made sure to have some extra time towards the end incase some activities 
 | 10/4 | 12/4|Read Quality Control| FastQC |~30 min (1 core)|
 | 10/4 | 12/4|Read Quality Control| Trimomatic |~2h (1 core)|
 | 13/4 | 16/4|Genome Assembly| Flye |~55h (1 core)|
-| 15/4 | 18/4|Genome Polishing| Pilon |~30h (2 cores)|
+| 15/4 | 18/4|Genome Polishing| BWA, Pilon |~ 2 + 30h (2 cores)|
 | 19/4 | 21/4|Genome Masking| RepeatMasker |~10h (2 cores)|
 | 21/4 | 23/4|Assembly Evaluation| Quast |~30 min (1 core)|
 | 21/4 | 25/4|Assembly Evaluation| BUSCO |~ ?? (? core)|
@@ -92,9 +89,32 @@ Based on the timetable above I have identified some time bottlenecks.
 * Differential Expression (~ 16h per 6 RNA samples)
 
 # Data management plan
-
-## Data organisation
-
-
-
-
+My working directory will be structured as follows: 
+```
+Genome_Analysis_Project/
+├── data/
+│   ├── metadata/
+│   ├── raw/
+│   └── trimmed/
+│   └── README.md
+├── scripts/
+│   ├── 01_preprocessing/
+│   ├── 02_genome_assembly/
+│   ├── 03_evaluation/
+│   ├── 04_annotation/
+│   ├── 05_mapping/
+│   └── 06_differential_expression/
+│   └── README.md
+├── results/
+│   ├── 01_preprocessing/
+│   ├── 02_genome_assembly/
+│   ├── 03_evaluation/
+│   ├── 04_annotation/
+│   ├── 05_mapping/
+│   └── 06_differential_expression/
+│   └── README.md
+├── README.md
+```
+The code and data will be separated and the code will be linked to a github repository for version control.
+Code files will be named following this structure: process_software_version.sh
+Any data will be written following ISO 8601 standard, more precisely: YYYYMMDD
