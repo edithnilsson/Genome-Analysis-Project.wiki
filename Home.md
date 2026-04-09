@@ -77,7 +77,7 @@ The table below summarizes all analyses to be performed during the project and b
 | 8/5 | 10/5|Differential Expression| featureCounts |~ 16h per 6 RNA samples (1 cores)|
 | 11/5 | 12/5|Differential Expression Analysis | NA |NA|
 | 13/5 | 15/5|Assembly Scaffolding | Yahs |?? 2h (8cores)|
-| 16/5 | 15/5|Update and polish wiki|||
+| 16/5 | 15/5|Update and polish wiki|
 
 
 
