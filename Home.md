@@ -78,10 +78,10 @@ I have made sure to have some extra time towards the end incase some activities 
 | 3/5 | 5/5|Annotation| eggNOGmapper |~ 20h (1 core)|
 | 5/5 | 7/5|Mapping| STAR |~ 1h (8 cores)|
 | 8/5 | 10/5|Differential Expression| featureCounts |~ 16h per 6 RNA samples (1 cores)|
-| 11/5 | 12/5|Differential Expression Analysis | NA |NA|
+| 11/5 | 12/5|Differential Expression Analysis | DeSeq2 (R package) |~ few minutes|
 | 13/5 | 15/5|Assembly Scaffolding | Yahs |?? 2h (8cores)|
 | 16/5 | 20/5|Update and polish wiki|   |   |
-| 26/5 | |Project Presentation|   |   |
+|  |26/5 |Project Presentation|   |   |
 
 
 
