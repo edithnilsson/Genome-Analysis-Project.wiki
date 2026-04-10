@@ -10,7 +10,7 @@ The aim of this project is to assemble a part of the Niphotrichum japonicum geno
 # Analysis and Softwares
 ## Workflow
 
-<img src="https://github.com/user-attachments/assets/61f8aa63-af17-4814-a969-10d9d8c58a6d" width="375">
+<img src="https://github.com/user-attachments/assets/d0c4e81e-8c83-4c7c-b69c-d648200b1a67" width="375">
 
 ## Preprocessing 
 
