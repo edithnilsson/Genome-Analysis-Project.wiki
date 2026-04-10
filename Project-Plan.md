@@ -1,46 +1,46 @@
-# Introduction
+# 1. Introduction
 The aim of this project is to assemble a part of the Niphotrichum japonicum genome, specifically chromosome 3. This will be done using raw data collected in the study performed by Xuping Zhou et al (2023).With the constructed genome I want to get insights about what genomic characteristics make it resilient to heat related stress.
-## Goals
+## 1.1Goals
 * Assemble chromosome 3 of the Niphotrichum japonicum genome
 * Annotate the assenmbled chromosome
 * Evaluate the assembly
 * Mapp RNA-seq against the assembled genome 
 * Perform a Differntial expression analysis and identify genes that is over- or underexpressed during heat related stress 
 
-# Analysis and Softwares
-## Workflow
+# 2. Analysis and Softwares
+## 2.1 Workflow
 
-<img src="https://github.com/user-attachments/assets/d0c4e81e-8c83-4c7c-b69c-d648200b1a67" width="375">
+<img src="https://github.com/user-attachments/assets/d09c074c-9cab-47e2-9ae1-297af50f3870" width="375">
 
-## Preprocessing 
+## 2.2 Preprocessing 
 
 Before the assembly the different reads will be trimmed and a quality check will be done both before and after the preprocessing step. The quality control will be done using the software FastQC and the trimming will be done using Trimmomatic.  
 
-## Genome Assembly
+## 2.3 Genome Assembly
 Chromosome 3 will be assembled using a combination of Illumina short reads and Nanopore long reads, followed by scaffolding with Hi-C data. The Nanopore long reads will be assembled first using the software Flye to obtain a high-quality initial assembly. Flye is a versatile tool capable of assembling genomes ranging from small prokaryotes to large eukaryotes. A long-read assembly is essential for capturing the overall structure of the genome and creating large contigs (Logsdon et al., 2020). Illumina short reads capture details missed by the long reads , this will be used to polish the long read assembly. The Illumina short reads will be mapped against the long read assembly using the software BWA. Based on the BWA output file the long read assembly will be polished with the Pilon software, which is effective at identifying and correcting inconsistencies between the short-read input and the mapped contigs.
 
-## Scaffolding 
+## 2.4 Scaffolding 
 
 The generated and polished contigs will be scaffolded into a continuous chromosome sequence using HiC data. The scaffolding will be performed using the software Yahs.
    
-## Evaluation 
+## 2.5 Evaluation 
 
 The assembly will be evaluated using the software BUSCO which is used to assess how complete the assembled chromosome is based on evolutionary conserved genes. It gives an estimate of how complete the genome is based on expected gene content. Quast is used to evalueat the newly assembled chromosome which can be done without a reference genome. 
 
-## Genome Masking - lägg till mer varför, vad är det bra för
+## 2.6 Genome Masking
 
-To detect and mask repetitive sequences in the genome to accurately annotate genes in the genome the software RepeatMasker will be used.
+To detect and mask repetitive sequences in the genome and to accurately annotate genes in the genome the software RepeatMasker will be used. This reduces noice from repetative sequences. 
  
-## Annotation 
+## 2.7 Annotation 
 After the assembly assessment the chromosome will be annotated both structural and functional. For the structural annotation BREAKER3 will be used and for the functional annotation EggNOGmapper will be used. Before the structural annotation RNA seq will be mapped against the assembled and polished genome using STAR. This output will then be the basis of the structural annotation. 
 
-## Differential expression analysis  
+## 2.8 Differential expression analysis  
 
 Firstly the RNA seq reads will be compared to the assembled genome which is called mapping and this will be done using STAR. Then featureCounts will be used to quantify the expression levels by counting the number of reads that map to each specific gene. 
 
 A differential expression analysis will be done base on the result of these tests to identify differences in the transcriptome when the moss cells that were under heat related stress and the control cells.  
 
-## Analysis summary
+## 2.9 Analysis summary
 
 The table below summarizes all analyses to be performed during the project and briefly explains why each is needed. It also contains information about the data required for each analysis, an approximation of the running time, and whether the analysis is mandatory. I have also added some buffer time to each analysis to ensure it is finished within the specified timeframe.  
 | Analysis| Type | Purpose | Software| Running Time| Mandatory/Optional|
@@ -61,11 +61,9 @@ The table below summarizes all analyses to be performed during the project and b
 |Genome Annotation|Generated Genome Assembly|Functional annotation of genome| EggNOGmapper | ~ 20h (1 core) |Mandatory|
 |Read Counting |RNA-seq map|Translate the RNA-seq map to how much each gene is expressed| featureCounts | ~ 16h per 6 RNA samples (1 core)|Mandatory|
 
-# Timeframe & Checkpoints
+# 3. Timeframe & Checkpoints
 The time frame of the project is between 27/3 – 26/5.  
 I have made sure to have some extra time towards the end incase some activities is delayed. 
-
-Är det möjligt att korta ned tiden genom att lägga till cores? typ för FLYE? 
 
 | Start Date|End Date|Activity | Software | Running Time| 
 | :--- | :---: |:---: | :---: |:---: |
@@ -95,23 +93,24 @@ Based on the timetable above I have identified some time bottlenecks.
 * Functional Annotation (~20h)
 * Differential Expression (~ 16h per 6 RNA samples)
 
-# Data management plan
+# 4. Data management plan
 My working directory will be structured as follows: 
+
 ```
 Genome_Analysis_Project/
 ├── data/
 │   ├── metadata/
 │   ├── raw/
 │   └── trimmed/
-│   └── README.md
-├── scripts/
+│
+├── code/
 │   ├── 01_preprocessing/
 │   ├── 02_genome_assembly/
 │   ├── 03_evaluation/
 │   ├── 04_annotation/
 │   ├── 05_mapping/
 │   └── 06_differential_expression/
-│   └── README.md
+│   
 ├── results/
 │   ├── 01_preprocessing/
 │   ├── 02_genome_assembly/
@@ -119,9 +118,9 @@ Genome_Analysis_Project/
 │   ├── 04_annotation/
 │   ├── 05_mapping/
 │   └── 06_differential_expression/
-│   └── README.md
+│   
+├── output
+├── error
 ├── README.md
 ```
 The code and data will be separated and the code will be linked to a github repository for version control.
-Code files will be named following this structure: process_software_version.sh
-Any data will be written following ISO 8601 standard, more precisely: YYYYMMDD
