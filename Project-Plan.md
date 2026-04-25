@@ -1,6 +1,6 @@
 # 1. Introduction
 The aim of this project is to assemble a part of the Niphotrichum japonicum genome, specifically chromosome 3. This will be done using raw data collected in the study performed by Xuping Zhou et al (2023).With the constructed genome I want to get insights about what genomic characteristics make it resilient to heat related stress.
-## 1.1Goals
+## 1.1 Goals
 * Assemble chromosome 3 of the Niphotrichum japonicum genome
 * Annotate the assenmbled chromosome
 * Evaluate the assembly
@@ -10,7 +10,7 @@ The aim of this project is to assemble a part of the Niphotrichum japonicum geno
 # 2. Analysis and Softwares
 ## 2.1 Workflow
 
-<img src="https://github.com/user-attachments/assets/d09c074c-9cab-47e2-9ae1-297af50f3870" width="375">
+<img src="https://github.com/user-attachments/assets/87683823-b48d-4984-92c0-2c8b2413ab5a" width="375">
 
 ## 2.2 Preprocessing 
 
@@ -32,11 +32,11 @@ The assembly will be evaluated using the software BUSCO which is used to assess 
 To detect and mask repetitive sequences in the genome and to accurately annotate genes in the genome the software RepeatMasker will be used. This reduces noice from repetative sequences. 
  
 ## 2.7 Annotation 
-After the assembly assessment the chromosome will be annotated both structural and functional. For the structural annotation BREAKER3 will be used and for the functional annotation EggNOGmapper will be used. Before the structural annotation RNA seq will be mapped against the assembled and polished genome using STAR. This output will then be the basis of the structural annotation. 
+After the assembly assessment the chromosome will be annotated both structural and functional. For the structural annotation BREAKER3 will be used and for the functional annotation EggNOGmapper will be used. Before the structural annotation RNA seq will be mapped against the assembled and polished genome using HISAT2. This output will then be the basis of the structural annotation. 
 
 ## 2.8 Differential expression analysis  
 
-Firstly the RNA seq reads will be compared to the assembled genome which is called mapping and this will be done using STAR. Then featureCounts will be used to quantify the expression levels by counting the number of reads that map to each specific gene. 
+Firstly the RNA seq reads will be compared to the assembled genome which is called mapping and this will be done using HISAT2. Then featureCounts will be used to quantify the expression levels by counting the number of reads that map to each specific gene. 
 
 A differential expression analysis will be done base on the result of these tests to identify differences in the transcriptome when the moss cells that were under heat related stress and the control cells.  
 
@@ -56,7 +56,7 @@ The table below summarizes all analyses to be performed during the project and b
 |Genome Masking|Polished contigs| Detect and mask repetitive sequences in the genome to accurately annotate genes in the genome | RepeatMasker | ~ 10h (2 cores)|Mandatory|
 |Assembly Evaluation|Polished assembly| Evaluate how good the genome assembly is | Quast | ~ 30 min (1 core)|Mandatory|
 |Assembly Evaluation|Polished assembly| Compare the assembled gene content compared to known evolutionarily conserved genes - estimates completness| BUSCO | NA |Mandatory|
-|RNA mapping|RNA-seq|RNA-seq is mapped to tell which genes are active, how they’re structured, and how much they’re expressed |STAR| ~ 1h (8 cores)|Mandatory|
+|RNA mapping|RNA-seq|RNA-seq is mapped to tell which genes are active and how they’re structured |HISAT2| ~ 10h (2 cores)|Mandatory|
 |Genome Annotation|Generated Genome Assembly|Structural annotation of genome| BRAKER3 | ~ 30h (1 core) |Mandatory|
 |Genome Annotation|Generated Genome Assembly|Functional annotation of genome| EggNOGmapper | ~ 20h (1 core) |Mandatory|
 |Read Counting |RNA-seq map|Translate the RNA-seq map to how much each gene is expressed| featureCounts | ~ 16h per 6 RNA samples (1 core)|Mandatory|
@@ -75,7 +75,7 @@ I have made sure to have some extra time towards the end incase some activities 
 | 15/4 | 16/4|DNA Mapping| BWA |~ 2 h (2 core)|
 | 16/4 | 18/4|Genome Polishing| Pilon |~ 30h (2 cores)|
 | 20/4 | 22/4|Genome Masking| RepeatMasker |~ 10h (2 cores)|
-| 21/4 | 24/4|Mapping| STAR |~ 1h (8 cores)|
+| 21/4 | 24/4|Mapping| HISAT2 |~ 10h (2 cores)|
 | 21/4 | 23/4|Assembly Evaluation| Quast |~ 30 min (1 core)|
 | 22/4 | 25/4|Assembly Evaluation| BUSCO |NA)|
 | 24/4 | 27/4|Annotation| BRAKER3 |~ 30h (1 core)|
@@ -124,3 +124,4 @@ Genome_Analysis_Project/
 ├── README.md
 ```
 The code and data will be separated and the code will be linked to a github repository for version control.
+To minimize storage usage, large files such as sam files will be directly converted to bam using pipelines and fasta files will be gzipped. Large intermediate files will also be removed. 
