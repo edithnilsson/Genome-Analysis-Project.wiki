@@ -45,8 +45,21 @@ The nanopore long reads were not trimmed
 # Genome Assembly
 
 ## Long read assembly
+The nanopore long reads were assembled using the software flye. The assembly consists of 43 contigs, the total lenght is 16,823,629 bp and N50  is 2,073,827 bp. The size of the assembly seems to correspond well to the original article where the size is approximately 17 Mbp.  
+| Nr contigs | sum of length | min length|avg length|max length|N50|
+| :--- | :--- |:--- |:--- |:--- |:--- |
+| 43 | 16,823,629 |2,389  |391,247.2 |5,054,216 |2,073,827 |
+
+The mail output files from flye was: 
+* assembly_graph.gfa
+* assembly_info.txt
+* assembly.fasta
+
+The assembly graph was visualised using Bandage. The graph contained one big loop and several smaller ones, that are likely the result of repetative regions in the assembly.  
+<img width="615" height="419" alt="Skärmavbild 2026-04-26 kl  13 49 14" src="https://github.com/user-attachments/assets/aa48b650-d75a-4674-8bfa-53114c70c957" />
 
 ## DNA mapping
+
 
 ## Polishing 
 
@@ -55,6 +68,7 @@ The nanopore long reads were not trimmed
 ## BUSCO 
 
 ## Quast
+<img width="913" height="445" alt="Skärmavbild 2026-04-26 kl  13 13 53" src="https://github.com/user-attachments/assets/49a703f8-eba6-4e1b-952d-9d3abd456814" />
 
 # Annotation 
 
