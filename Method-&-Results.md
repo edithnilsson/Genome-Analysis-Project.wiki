@@ -59,22 +59,69 @@ The assembly graph was visualised using Bandage. The graph contained one big loo
 <img width="615" height="419" alt="Skärmavbild 2026-04-26 kl  13 49 14" src="https://github.com/user-attachments/assets/aa48b650-d75a-4674-8bfa-53114c70c957" />
 
 ## DNA mapping
+The Illumina short reads were aligned against the flye assembled genome using the software BWA. 
+
+Alignment statistics were obtained using SAMtools flagstat, depth and stats. There was a total of 41,217,915 reads in the data set that were analyzed, of which 99.54% successfully was mapped to the assembly. 98.09% of reads were properly paired, meaning that both the both paired ends reads mapped to the assembly with expected orientation and distance, which indicates a high level of consistency between the sequencing data and the assembled genome. Overall, the results, see table XXX indicate that the assembly is well supported by the sequencing data and suitable for downstream polishing. The average depth of coverage is 362 which means that on average each base of the assembly was covered 362 times, which make it a stable foundation for polishing with pilon.
+
+reads: 41217915
+mapping rate: 99.54%
+properly paired: 98.09%
+average depth of coverage: 362.849
 
 
 ## Polishing 
+The software Pilon was used to polish the Flye assembly using the mapped Illumina reads. The polished output will be evaluated using both BUSCO and QUAST.
+
+Mean frags coverage: 302
+Mean total coverage: 302
 
 # Assembly Evaluation
-
+The polished assembly was evaluated using both BUSCO and QUAST. 
 ## BUSCO 
+BUSCO evaluates the completness of a genome based on the gene content found in the input genome. It compares the assembled genome to known annotated genomes from similar organisms to asses the completness of the the genome by comparing what genes are present. Therefore, it is expected that this assembly will have a low BUSCO score this assmebly consists of one chromosome out of 14. 
+
+For this assembly BUSCO looked for conserved gene orthologs from the embryophyta_odb10 lineage datase which was created 2024-01-08 and consists of 50 genomes and 1614 BUSCO groups, which is a set of genes. Out of the 1614 BUSCO  groups 152 were completed (9.4%), which means that it found 152 genes in the assembled genome that is well conserved in the assembly. 146 of the genes found was single copy and 6 was duplicated, BUSCO also found 7 fragmented BUSCO groups. As exptected a majority of the genes,1455 , were not found in the assembly. 
+
+| Metric | Value | Percentage |
+| :--- | :--- | :--- |
+| **Lineage Dataset** | embryophyta_odb10 | - |
+| **Total BUSCO groups searched** | 1614 | 100% |
+| **Complete BUSCOs (C)** | **152** | **9.4%** |
+| — *Complete and single-copy (S)* | 146 | 9.0% |
+| — *Complete and duplicated (D)* | 6 | 0.4% |
+| **Fragmented BUSCOs (F)** | 7 | 0.4% |
+| **Missing BUSCOs (M)** | 1455 | 90.1% |
 
 ## Quast
-<img width="913" height="445" alt="Skärmavbild 2026-04-26 kl  13 13 53" src="https://github.com/user-attachments/assets/49a703f8-eba6-4e1b-952d-9d3abd456814" />
+The Quast evaluation is based on several statistical metrics that provides a better picture of the assemblys continuity and base composition in contrast to BUSCO that focuses more on the biology aspect.
+
+The final length of the assembly is 16.9 Mbp and is composted of 43 contigs. The largest contig is 5064073 bp and the N50 value is 2078041. L50 is 3, meaning that at least 3 contigs is needed to cover at least 50% of the assembly. The GC content is 41.90%.  <-- **är detta rimligt eller ej? skriv en mening  **
+
+| Metric | Value | Description |
+| :--- | :--- | :--- |
+| **Total length** | 16906993 bp |Total length of the assembly |
+| **# Contigs** | 43 | Nr contigs in the assembly|
+| **Largest contig** | 5064073 bp |Length of the longest contig |
+| **N50** | 2078041 bp | Statistical metric for continuity  |
+| **L50** | 3 | Nr contigs to cover 50% of the assembly |
+| **GC (%)** | 41.9 % | Proportion of GC-content |
+| **# N's per 100 kbp** | 0 | Nr uncertain bases per 100 000 bp |
+
 
 # Annotation 
 
 ## RNA mapping
+The RNA sequences from controls 1-3 and the three heat-treated samples were aligned against the polished assembly using the software HISAT2. Using samtools stats and flagstat, core statistical metrics were obtained from the results. Approximately 19.2 million reads (8.91%) were mapped to the assembly and 8.40% were properly paired when taking into account the orientation and distance of the paired end reads. The average Phred score of 36.1 indicates high sequencing quality despite the poor mapping. This suggests that not all the expressed genes in the collected samples were present in the assembly which is expected seeing as it represents only one chromosome rather than the entire genome.
 
-## Genome masking 
+| Metric | Value | 
+| :--- | :--- |
+| **Total Raw Sequences** | 215,632,658 |  
+| **Overall Mapping Rate** | **8.91%** | 
+| **Properly Paired Rate** | **8.40%** |
+| **Unmapped Reads** | 196,415,259 |
+| **Quality Score** | 36.1|
+
+## Genome masking  
 
 ## Structural annotation
 
