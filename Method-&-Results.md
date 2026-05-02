@@ -108,6 +108,42 @@ The final length of the assembly is 16.9 Mbp and is composted of 43 contigs. The
 | **# N's per 100 kbp** | 0 | Nr uncertain bases per 100 000 bp |
 
 
+# RNA-seq Preprocessing
+The RNA reads are paired end which allows for a better accuracy during read alignment and better assembly of repetative regions. 
+The RNA reads were trimmed using the software Trimmomatic, and the quality of the reads were checked using the software FastQC before and after trimming. In this project, six RNA samples are used, three controls and three samples from different stages of heat-related stress.
+
+The reads were trimmed using the following threasholds: 
+* Leading 20: cuts of bases from the begining of the quality score is below 20 
+* Trailing 20: cuts of bases from the end of the quality score is below 20 
+* Slidingwindow 4:15: scans the read with a sliding window of size 4 and cuts once the quality score within the window is below 15 
+* Milen 50: drops the read if the total length is shorter than 50 bp
+
+### Result
+Both the forward and reverse reads were of high quality, but the reverse reads had a slightly lower quality. The table below presents the results of the forward read. Based on the pre-trimming results, the reads appear to have been trimmed beforehand, as the adapters typically attached to the beginning of each read are not present. However, in an attempt to further improve the quality, the reads were trimmed again.
+
+_Table 1: Overview of the comparison of forward Illumina short read sequences before and after trimming_
+| *Pre trimming* | *Post trimming*|
+|------|-------|
+| <img src="https://github.com/user-attachments/assets/fc843623-75ae-4a3b-8e9f-adbd81128e72" height="250"/> | <img src="https://github.com/user-attachments/assets/da098b94-0092-4077-844f-59745043f953" height="250"/> |
+| <img src="https://github.com/user-attachments/assets/b23c7e6f-af3e-4581-adc4-e118b288d54a" height="250"/> | <img src="https://github.com/user-attachments/assets/a45b6aa8-417a-4e32-9bea-ba961a4b75e9" height="250"/> |
+| <img src="https://github.com/user-attachments/assets/1c06932b-be5b-49ae-ac9b-c77734dd0cd5" width="300"/> | <img src="https://github.com/user-attachments/assets/86abefa8-a510-42c8-ba34-8ee92366d23d" width="300"/> |
+| <img src="https://github.com/user-attachments/assets/81ca3682-1321-42db-bae9-902bb0629957" width="300"/> | <img src="https://github.com/user-attachments/assets/9daf576c-c7bd-4e67-8742-689cd0726a66" width="300"/> |
+| <img src="https://github.com/user-attachments/assets/8313ebef-daec-4dd4-915a-1be6719b021a" width="300"/> | <img src="https://github.com/user-attachments/assets/f71661fd-d6d6-4ce9-b861-2cc5043ad348" width="300"/> |
+| <img src="https://github.com/user-attachments/assets/c4afe689-dcfc-4422-888f-fd1752203c42" width="300"/> | <img src="https://github.com/user-attachments/assets/61b5132a-609a-4149-82c0-d761376349d9" width="300"/> |
+| <img src="https://github.com/user-attachments/assets/3ba2c17c-c1d8-453c-a84a-d20182658149" width="300"/> | <img src="https://github.com/user-attachments/assets/7c479961-bd69-431f-a724-4a763f125380" width="300"/> |
+| <img src="https://github.com/user-attachments/assets/81514712-62c5-4fec-b30c-423c25444ef2" width="300"/> | <img src="https://github.com/user-attachments/assets/f5abe039-501d-410b-81a0-2af7b4a44b26" width="300"/> |
+
+As shown in the basic statistics, reads shorter than 50 bp and longer than 150 have been removed. As can be seen in the "per base sequence quality" figure the quality of the reads have slighly improved towards the end of the reads. However, the same orange and red warnings remain and an additional organe warning appeared after trimming. 
+
+### Warnings
+* Per Tile Sequence Quality: means that one or more tiles has more than 2 points less than the average Phred score. 
+* Per Base Sequence Content: means that there is a slight imbalance in nucleotide composition (A/T and C/G differing by more than 20%)
+* Per Sequence GC content: the observed GC content of the reads diviates from the expected normal distribution of GC 
+* Sequence Length Distribution: an uneven distribution of sequence lengths
+* Duplicate Sequences: a big portion of the reads consists of identical reads that appear multiple times 
+
+The sample failed at _Per Base Sequence Content_ and _Sequence Duplication Levels_, which can be explained by the fact that RNA-seq data was used rather than DNA reads. RNA-seq data is derived from expressed transcripts, which could lead to non-uniform base compositions across the reads. The reads are entirely dependent on the transcriptome at the exact moment the sample was taken, which means that highly expressed transcripts will naturally exist in multiple copies, leading to high duplication levels.
+
 # Annotation 
 
 ## RNA mapping
@@ -122,7 +158,19 @@ The RNA sequences from controls 1-3 and the three heat-treated samples were alig
 | **Quality Score** | 36.1|
 
 ## Genome masking  
+In preperation for the structural annotation the polished assembly is soft masked using the software RepeatMasker. RepeatMasker replaces repetative and low complexity regions with Ns, to ensure that RNA seq dont align there. Using RepeatModeler a database of the sequences repetative families were created were <database_name>-families.fa is the main input used as a library in RepeatMasker. 
 
+RepeatMasker masked approxemately 3.5 Mbp which is 21.29% of the assembled genome. The most common type of repeats was retroelements specfifically LINE elemetns which was 7.63% of the assembly. RepeatMasker also found 1.01% of DNA transposons. No satellites or low complexity regions were identified. There was 5517 regions that could not be classified but were identified as repeat regions and was masked. 
+
+| Category | Number of Elements | Length (bp) | Percentage of Sequence |
+| :--- | :--- | :--- | :--- |
+| **Retroelements (Total)** | **986** | **1,289,509 bp** | **7.63%** |
+| - LTR elements | 986[cite: 2] | 1,289,509 bp | 7.63% |
+| **DNA Transposons** | **177** | **170,926 bp**] | **1.01%** |
+| **Unclassified Elements** | **5,517** | **2,139,452 bp** | **12.65%** |
+| **Total Interspersed Repeats** | **-** | **3,599,887 bp**| **21.29%** |
+
+These findings suggest a moderately repetitive genome structure, which will inform the subsequent gene prediction and annotation phases.
 ## Structural annotation
 
 ## Functional annotation 
