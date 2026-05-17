@@ -173,10 +173,31 @@ RepeatMasker masked approxemately 3.5 Mbp which is 21.29% of the assembled genom
 These findings suggest a moderately repetitive genome structure, which will inform the subsequent gene prediction and annotation phases.
 ## Structural annotation
 
+
 ## Functional annotation 
 
 # Differential Expression Analysis
 
 ## Read counting
+After mapping the RNA reads to the masked genome assembly the mapped reads were counted using the software featureCounts. As can be seen in the table below most of the reads were not aligned to the genome, which is reasonable as our genome only consists of one chromosome (chr03) out of 14. 
+
+| Category                      | Control 1 | Control 2| Control 3 | Heat treated 1 | Heat treated 2 | Heat treated 3 |
+|-------------------------------|---------|---------|---------|---------|---------|---------|
+| Assigned                      | 1588619 | 1384681 | 1452053 | 1450892 | 1454905 | 1597133 |
+| Unassigned_Unmapped           | 18996145| 19488185| 20280721| 19691479| 19130958| 19552217|
+| Unassigned_Read_Type          | 0       | 0       | 0       | 0       | 0       | 0       |
+| Unassigned_Singleton          | 0       | 0       | 0       | 0       | 0       | 0       |
+| Unassigned_MappingQuality     | 0       | 0       | 0       | 0       | 0       | 0       |
+| Unassigned_Chimera            | 0       | 0       | 0       | 0       | 0       | 0       |
+| Unassigned_FragmentLength     | 0       | 0       | 0       | 0       | 0       | 0       |
+| Unassigned_Duplicate          | 0       | 0       | 0       | 0       | 0       | 0       |
+| Unassigned_MultiMapping       | 457604  | 379585  | 406263  | 478244  | 405147  | 384499  |
+| Unassigned_Secondary          | 0       | 0       | 0       | 0       | 0       | 0       |
+| Unassigned_NonSplit           | 0       | 0       | 0       | 0       | 0       | 0       |
+| Unassigned_NoFeatures         | 359114  | 415469  | 391598  | 374340  | 312441  | 403223  |
+| Unassigned_Overlapping_Length | 0       | 0       | 0       | 0       | 0       | 0       |
+| Unassigned_Ambiguity          | 13360   | 15653   | 16241   | 11178   | 9031    | 12524   |
 
 ## Expression analysis
+
+<img width="994" height="530" alt="vulcanoplot" src="https://github.com/user-attachments/assets/361565a3-4a4b-4bdc-98eb-46914c30bae5" />
