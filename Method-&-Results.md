@@ -171,10 +171,20 @@ RepeatMasker masked approxemately 3.5 Mbp which is 21.29% of the assembled genom
 | **Total Interspersed Repeats** | **-** | **3,599,887 bp**| **21.29%** |
 
 These findings suggest a moderately repetitive genome structure, which will inform the subsequent gene prediction and annotation phases.
+
 ## Structural annotation
+The structural annotation of the chromosome were done using Braker3. Braker3 found 1982 potential proteins of different lenghts as shown in the figure below. Most of the proteins are around 100-500 aminio acids however, the largest protein found was 3714 amino acids. 
+
+<img width="962" height="453" alt="braker3_figure" src="https://github.com/user-attachments/assets/b8ca7d74-d280-46ba-a1c2-dc15432f15c9" />
 
 
 ## Functional annotation 
+
+Following the structural annotation, which identified 1,982 proteins, eggNOG-mapper successfully assigned functional annotations to 1,451 of them. Proteins lacking a match are considered hypothetical. Among the attributes assigned by eggNOG-mapper were COG categories, functional descriptions, preferred names, GO terms, and e-values. Below are the 15 most common COG categories, which illustrate the functional profile of the annotated genome. The single most prevalent category was Category S (unknown) and these are also considered hypothetical. 
+
+
+<img width="962" height="452" alt="COG_annotation" src="https://github.com/user-attachments/assets/c1af0dbd-8380-4850-8a54-9b654c27e8c1" />
+
 
 # Differential Expression Analysis
 
@@ -199,8 +209,28 @@ After mapping the RNA reads to the masked genome assembly the mapped reads were 
 | Unassigned_Ambiguity          | 13360   | 15653   | 16241   | 11178   | 9031    | 12524   |
 
 ## Expression analysis
+The differential expression analysis were done using the R package DESeq2 it analyses the output from featureCounts. Based on DESeq2 a volcano plot was made which shows the down and up regulated proteins in N. japonicum when under heat related stress. In the figure the top 15 most down or up regulated proteins is marked, these can also be seen in the table below. 
 
 <img width="994" height="530" alt="vulcanoplot" src="https://github.com/user-attachments/assets/361565a3-4a4b-4bdc-98eb-46914c30bae5" />
+
+| Gene ID               | Name in volcano plot |Up or Down regulated |Function| e-value|source|
+|-----------------------|---------|---------|---------|---------|---------|
+|g1392.t1                | HRGP|Up regulated | |1.92e-19|
+|g1319.t1                      | YGGT | Up regulated| |6.98e-32|
+|g1318.t1                   |YGGT | Up regulated ||3.67e-38|
+|g167.t1                       | CDC48) | Up regulated | |1.37e-55|
+|g756.t1                    | HSP70      | Up regulated  | |0.0|
+|g68.t2        | VASH       | Up regulated  | |6.97e-175|
+|g1077.t1                       | pyruvate_kinase       | Up regulated ||0.0|
+|g681.t1                       | AADJH      | Up regulated  |0.0||
+|g410.t1                       | HSP60  | Up regulated  | |0.0|
+|g1794.t1                   | InterProScan       | GPI-anchored adhesin-like protein | 1.4E-68||
+|g1573.t1                        | InterProScan  | Microtubule-binding protein tangled-related |2.9E-22 ||
+|g294.t1                      | InterProScan       |  Immunoglobulins      | 3.2E-6||
+|g294.t1                     | FoldSeek (AFDB50) | Filamin repeat domain containing protein  | 2.79e-14||
+|g1542.t1                       | FoldSeek (AFDB50) | SUI1 domain-containing protein  | 7.93e-2||
+
+
 
 ## Extra Analysis
 There are some genes that braker3 annotated in the masked genome that was not included in eggnogmapper and proteins that eggnog couldn’t annotate, these proteins are called hypothetical proteins. The purpose of this extra analysis is to try to annotate some of the hypothetical proteins that were not included in eggnogmapper. The tools used were: Blasp, InterProScan, Alphafold2 and FoldSeek. For this analysis the focus is to annotate the hypothetical proteins that were shown to be differentially expressed from the DESeq analysis. 
