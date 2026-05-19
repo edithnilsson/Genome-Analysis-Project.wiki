@@ -209,28 +209,29 @@ After mapping the RNA reads to the masked genome assembly the mapped reads were 
 | Unassigned_Ambiguity          | 13360   | 15653   | 16241   | 11178   | 9031    | 12524   |
 
 ## Expression analysis
-The differential expression analysis were done using the R package DESeq2 it analyses the output from featureCounts. Based on DESeq2 a volcano plot was made which shows the down and up regulated proteins in N. japonicum when under heat related stress. In the figure the top 15 most down or up regulated proteins is marked, these can also be seen in the table below. 
+The differential expression analysis were done using the R package DESeq2 it analyses the output from featureCounts. Based on DESeq2 a volcano plot was made which shows the down and up regulated proteins in N. japonicum when under heat related stress. In the figure the top 15 most down or up regulated proteins is marked, these can also be seen in the table below, along with it's functional description from eggNogmapper. 
 
 <img width="994" height="530" alt="vulcanoplot" src="https://github.com/user-attachments/assets/361565a3-4a4b-4bdc-98eb-46914c30bae5" />
 
-| Gene ID               | Name in volcano plot |Up or Down regulated |Function| e-value|source|
-|-----------------------|---------|---------|---------|---------|---------|
-|g1392.t1                | HRGP|Up regulated | |1.92e-19|
-|g1319.t1                      | YGGT | Up regulated| |6.98e-32|
-|g1318.t1                   |YGGT | Up regulated ||3.67e-38|
-|g167.t1                       | CDC48) | Up regulated | |1.37e-55|
-|g756.t1                    | HSP70      | Up regulated  | |0.0|
-|g68.t2        | VASH       | Up regulated  | |6.97e-175|
-|g1077.t1                       | pyruvate_kinase       | Up regulated ||0.0|
-|g681.t1                       | AADJH      | Up regulated  |0.0||
-|g410.t1                       | HSP60  | Up regulated  | |0.0|
-|g1794.t1                   | InterProScan       | GPI-anchored adhesin-like protein | 1.4E-68||
-|g1573.t1                        | InterProScan  | Microtubule-binding protein tangled-related |2.9E-22 ||
-|g294.t1                      | InterProScan       |  Immunoglobulins      | 3.2E-6||
-|g294.t1                     | FoldSeek (AFDB50) | Filamin repeat domain containing protein  | 2.79e-14||
-|g1542.t1                       | FoldSeek (AFDB50) | SUI1 domain-containing protein  | 7.93e-2||
+| Gene ID | Name in volcano plot | Up or Down regulated | eggNOG description | e-value | COG category |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| g1392 | HRGP | Upregulated | Hydroxyproline-rich glycoprotein family protein | 1.92e-19 | S |
+| g1319 | YGGT | Upregulated | YGGT family | 6.98e-32 | S |
+| g1318 | YGGT | Upregulated | YGGT family | 3.67e-38 | S |
+| g167 | CDC48 | Upregulated | Galactose oxidase-like | 1.37e-55 | S |
+| g756 | HSP70 | Upregulated | Belongs to the heat shock protein 70 family | 0.0 | O |
+| g69 | DHRS | Upregulated | Dehydrogenase reductase SDR family member | 5.08e-110 | Q |
+| g1077 | pyruvate_kinase | Upregulated | Belongs to the pyruvate kinase family | 0.0 | G |
+| g681 | AADJH | Upregulated | Belongs to the Glu Leu Phe Val dehydrogenases family | 0.0 | E |
+| g410 | HSP60 | Upregulated | Belongs to the chaperonin (HSP60) family | 0.0 | O |
+| g250 | g250 | Upregulated | Not in eggNog | NA | NA |
+| g51 | CaMBPs | Downregulated | Ran-binding protein 1 homolog | 5.32e-96 | U |
+| g1165 | Peptidase_A1 | Downregulated | Belongs to the peptidase A1 family | 8.97e-42 | O |
+| g1096 | g1096 | Downregulated | Not in eggNog | NA | NA |
+| g1097 | NAM | Downregulated | No apical meristem (NAM) protein | 3.14e-77 | K |
+| g655 | NCS2 | Downregulated | nucleobase-ascorbate transporter | 0.0 | F |
 
-
+Two of the proteins had no matches in the database eggnog checked against, which was further investigated in the extra analysis. Based on the assigned COG categories a majority of the 15 top differentially expressed proteins are connected to transportation and the metabolism. Which is reasonable processes the moss would have to adapt during heat related stress. Amoung these 15 proteins there were also two heat chock proteins that were identified but these have very high e-values making this annoations obsolete. However, if you only take into account the function of the protein and the moss's environment, it is a very reasonable annotation as they both were upregulated.
 
 ## Extra Analysis
 There are some genes that braker3 annotated in the masked genome that was not included in eggnogmapper and proteins that eggnog couldn’t annotate, these proteins are called hypothetical proteins. The purpose of this extra analysis is to try to annotate some of the hypothetical proteins that were not included in eggnogmapper. The tools used were: Blasp, InterProScan, Alphafold2 and FoldSeek. For this analysis the focus is to annotate the hypothetical proteins that were shown to be differentially expressed from the DESeq analysis. 
