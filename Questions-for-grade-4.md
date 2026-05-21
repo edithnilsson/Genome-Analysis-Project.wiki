@@ -48,32 +48,39 @@ Milen 50: drops the read if the total length is shorter than 50 bp
 7. What information can you get from the plots and reports given by the assembler (if
 you get any)?
 
-
+From the Flye output, several different important statistical metrics can be obtained, such as the assembly length, the number of contigs, N50, and L50. The assembly can also be visualized using the .gfa file with Bandage, which shows how reads were assembled into contigs as well as repetitive regions within the assembly.
 
 8. What intermediate steps generate informative output about the assembly?
+
 The mapping of illumina short reads against the long read assembly can give some insight to where the repetative and low complextity regions in the chromosome are.
 
 
 9. How many contigs do you expect? How many do you obtain?
+
 I expected to get around 30 and i got 43 contigs. 
 
 10. Do you expect the same result between different assemblers, for the same data? If you tried different assemblers, what differences do you see in the result and why do you think that is?
+
 No I dont expect the same result between differnt assemblers since they all use different methods to assemble the chromosome, I dont even expect to get the same assemble if i were to run it again with the same assembler. I would expect to see similar length of the assembly but different number of contigsm different N50 values, essentially two entierly different assemblies. It is a very complex process to find the correct path throught millions of reads without seeing able to see the whole picture. 
 
 11. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?
 
+K-mers are DNA sequences of a length of k bp that sequencing reads are broken down during assembly. These k-mers are used to identify overlaps between reads to assemble them into contigs. If the k-mer size is small, the assembly will be sensitive to overlaps, creating a large number of contigs, which can be useful in low-complexity regions; however, if they are too short, they become highly sensitive to repetitive regions, which may result in many loopy structures in the assembly. Conversely, large k-mers will be more stringent in the assembly process and create larger contigs. However, they can be too sensitive to imperfect alignments, resulting in many unassembled, "lonely" reads.
 
 12. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
 
+The read correction step corrects potential sequecning errors in the reads before the assembly beginsb by comparing the different reads and detecting potential sequecning errors.
 
 ### Assembly evaluation. 
 
 13. How does your assembly compare with the reference assembly? What could have
 caused the differences?
+
 The reference asselbly only have one contig for the entier chromosome, this is beacuse they used HiC data to scaffold the smaller contigs into  one large contig. 
-The reference assembly is XXX bp, and my assembly is XXX bp. 
+The reference assembly is 16562260 bp, and my polished assembly is 16906993 bp. This can be explained by the fact that we used different assemblers that handle repetative regions differently. We also may also have used different settings when preprocessing the reads resulting in different assemblies.
 
 14. Do you think your assembly is better/worse than the public one?
+
 I would say my assembly is worse than the public one since the public assembly have gone through more processing and most likely they have been able to rerun certain programs or processes several times to achieve the best possible result. They also have more knowledge and experience in the subject and have been able to make more conscious choices when it comes to parameters to include in the different slurms.
 
 ### Annotation
@@ -101,6 +108,10 @@ I do not detect the same number of features as they do in the original study as 
 
 18. How many genes are annotated as ‘hypothetical protein’? Why is that so? How
 would you tackle that problem?
+
+Braker identified 1,982 potential proteins. The hypothetical proteins are those that were either not included in eggNOGmapper or could not be annotated by the software. These add up to 637 hypothetical proteins. Niphotrichum japonicum is not a model organism, which means its genome has not been extensively researched. Therefore the probability of finding hypothetical proteins is much higher. Furthermore, some of the proteins identified by braker3 are very short, which means that the probability of finding a match in the databases used by eggNOG is slim, as these sequences may not be actual proteins, or they may only be fragments of proteins.
+
+Just because eggNOG-mapper could not annotate a protein does not mean that it is not a protein. To further explore whether these hypothetical proteins have been previously annotated, other databases and annotation softwares can be utilized, such as BLASTp, InterProScan, AlphaFold, and FoldSeek.
 
 ### Mapping
 
