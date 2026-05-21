@@ -6,6 +6,7 @@ The quality of the reads were very good before trimming and became slightly bett
 
 2. What can generate the “fails” in FastQC that you observe in your data? Can these
 cause any problems during subsequent analyses?
+
 QC measure the reads quality based on different requirements such as how even they are in length, GC content, how many copies of different reads there are. My reads got warnings for: 
 
 * Per base sequence content - there is a slight imbalance in nucleotide composition (A/T and C/G differing by more than 10%) 
@@ -17,12 +18,15 @@ I dont think these particular warnings will cacuse any significant problems in s
 ### Reads preprocessing 
 
 3. How many reads have been discarded after trimming?
+
 For the both the forward and reverse reads 424998 reads were discarded after trimming.
 
 4. How can this affect your future analyses and results?
+
 Since both reverse and forward lost the same number of reads, this should not affect future analysis or results, especially considering that it only corresponded to about 2% of the total number of reads.
 
 5. How is the quality of your data after trimming?
+
 The reads were slighltly imporved towards the end of them. However none of the warnings disapearded. 
 
 
@@ -90,11 +94,16 @@ would you tackle that problem?
 
 19. What percentage of your reads map back to your contigs? Why do you think that is?
 
+The percentage of reads that mapped against the contigs varies between 9.48% to 9.63% within the control samples and between 9.86% 10.42% within the heat treated samples. It is a relatively low percentage but this is to be expected as the reads are generated from the whole genome but the assembly is only of chromosome 3. The percentage of mapped reads slightly increased between the control samples and the heat treated samples which means that some genes on chromosome three were turned on during the heat stress. 
 
 20. What do you interpret from your read coverage differences across the genome?
 
 
+
 21. Do you see big differences between replicates?
+
+No I do not see a big difference between replicates. 
+
 
 
 ### Read counting
@@ -106,15 +115,23 @@ expressed?
 ### Expression analyses
 
 23. If your expression results differ from those in the published article, why could it be?
-
+The differences between the results can be explained by several different factors. One of the main explanations would be that my expression results are based on chromosome 3 alone, while the published articles had access to the whole genome. The probability that other genes were more differentially expressed on other chromosomes is high, which would therefore result in different results from mine. Moving on, the criteria for identifying differentially expressed genes may vary, and in a similar manner, the way the data was processed and handled leading up to the differential expression analysis affects which differentially expressed genes could be, and have been, detected.
 
 24. How do the different samples and replicates cluster together?
+
+The control and heat-treated samples are very distinctly separated along the Principal Component 1 (PC1) axis, which explains 68% of the variance in the dataset. This strongly indicates that the heat treatment had a significant impact on the samples. Along the PC2 axis, which explains 19% of the variance, the heat-treated samples form a cluster while the control samples do not. The control 1 sample differs significantly from the other control samples, indicating either biological variance or a technical error.
+
+<img width="712" height="493" alt="PCA_plot" src="https://github.com/user-attachments/assets/d6d101cb-8507-41fb-baa2-0f1084b0818e" />
 
 
 25. How did you sort your differential expression results? Why?
 
+To separate genes that are differentially expressed from those that are not, I set a threshold for the log2Fold Change to be over 2, meaning that the gene expression had to either double or be halved in the heat-treated samples. Furthermore, this change had to have a p-value under 0.05, which filters out statistically insignificant hits.
 
 26. Do you need a normalization step? What would you normalize against? Does DESeq do it?
 
+Yes, when working with the differential expression of RNA-seq data, a normalization step is very important to ensure the results are not skewed. DESeq performs the normalization automatically. It normalizes based on sequencing depth to account for an uneven distribution of the total number of reads across samples and RNA composition to account for an uneven distribution of specific RNA species between samples.
 
 27. What would you do to increase the statistical power of your expression analysis?
+
+To increase te statistical power of the expression analysis the first thing I would do is increase the number of biological samples, for examples instead of three samples of each use 5 samples. You could also increase the overall sequencing depth. 
