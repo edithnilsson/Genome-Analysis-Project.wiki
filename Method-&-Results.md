@@ -264,11 +264,14 @@ _Table 10: Functional annotation and expression profiles of the top 15 different
 | g655 | NCS2 | Downregulated | nucleobase-ascorbate transporter | 0.0 | F |
 
 
+Two of the proteins had no matches in the database eggnog checked against, which was further investigated in the extra analysis. Based on the assigned COG categories a majority of the 15 top differentially expressed proteins are connected to transportation and the metabolism. Which is reasonable processes the moss would have to adapt during heat related stress. Amoung these 15 proteins there were also two heat chock proteins that were identified but these have very high e-values making this annoations obsolete. However, if you only take into account the function of the protein and the moss's environment, it is a very reasonable annotation as they both were upregulated.
+
+
 <img width="712" height="593" alt="PCA_plot" src="https://github.com/user-attachments/assets/3c9c1378-b9c3-4109-979d-cad9888d3188" />
 
 _Figure 5: PCA plot showing where each dot represent a biological sample. Show how different each sample are compared to each other_
 
-Two of the proteins had no matches in the database eggnog checked against, which was further investigated in the extra analysis. Based on the assigned COG categories a majority of the 15 top differentially expressed proteins are connected to transportation and the metabolism. Which is reasonable processes the moss would have to adapt during heat related stress. Amoung these 15 proteins there were also two heat chock proteins that were identified but these have very high e-values making this annoations obsolete. However, if you only take into account the function of the protein and the moss's environment, it is a very reasonable annotation as they both were upregulated.
+The PCA plot shows that there are distinct differences between the control samples and the heat treated saples as they ar very clearly separated along the PC1 axis which explains 68‰ of the variance in the data sets. This means that the heat treatment had a significant effect on the moss and that it affected the platns transcriptome. It also shows that there were some clear differences between control 1 and the remaining two control samples this may be explained by wither biological differences or technological artefacts. 
 
 ## Extra Analysis
 There are some genes that braker3 annotated in the masked genome that was not included in eggnogmapper and proteins that eggnog couldn’t annotate, these proteins are called hypothetical proteins. The purpose of this extra analysis is to try to annotate some of the hypothetical proteins that were not included in eggnogmapper. The tools used were: Blasp, InterProScan, Alphafold2 and FoldSeek. For this analysis the focus is to annotate the hypothetical proteins that were shown to be differentially expressed from the DESeq analysis. 
