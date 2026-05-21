@@ -88,6 +88,15 @@ The quality of the functionally annotated genes can be evaluated by assigned COG
 
 17. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
 
+| Feature | Count |
+| :--- | :--- |
+| Genes | 1802 |
+| Transcripts | 1982 |
+| Exons | 9601 |
+| CDS | 9601 |
+| Introns | 7619|
+
+I do not detect the same number of features as they do in the original study as I only look at one out of 14 chromosomes. For example the orignial study identifies 26898 protein coding genes while I only could find 1802 genes in chromosome 3. 
 
 
 18. How many genes are annotated as ‘hypothetical protein’? Why is that so? How
@@ -114,6 +123,11 @@ No I do not see big difference between the diffrent replicates. There were some 
 22. What is the distribution of the counts per gene (plot a histogram of read counts per
 gene)? Are most genes expressed? How many counts would indicate that a gene is
 expressed?
+
+As can be seen in the graph, there are 200 genes with zero counts, indicating that they were never expressed in the collected transcriptome. A normal threshold for the number of read counts a gene must have to be considered expressed is 10. This shows that the majority of the genes seem to have been expressed. Looking along the x-axis, we can see that there are many genes that appear to be lowly or moderately expressed, followed by another peak in frequency (number of genes) around 1,000 read counts, meaning that there are several highly expressed genes on chromosome 3.
+
+<img width="796" height="604" alt="read_counts" src="https://github.com/user-attachments/assets/028aa92c-0196-42c8-998f-dad2838b8bea" />
+
 
 ### Expression analyses
 
