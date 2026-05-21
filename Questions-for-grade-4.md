@@ -143,6 +143,7 @@ As can be seen in the graph, there are 200 genes with zero counts, indicating th
 ### Expression analyses
 
 23. If your expression results differ from those in the published article, why could it be?
+
 The differences between the results can be explained by several different factors. One of the main explanations would be that my expression results are based on chromosome 3 alone, while the published articles had access to the whole genome. The probability that other genes were more differentially expressed on other chromosomes is high, which would therefore result in different results from mine. Moving on, the criteria for identifying differentially expressed genes may vary, and in a similar manner, the way the data was processed and handled leading up to the differential expression analysis affects which differentially expressed genes could be, and have been, detected.
 
 24. How do the different samples and replicates cluster together?
