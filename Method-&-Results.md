@@ -160,9 +160,12 @@ The sample failed at _Per Base Sequence Content_ and _Sequence Duplication Level
 
 # Annotation 
 
-
 ## Genome masking  
-In preperation for the structural annotation the polished assembly is soft masked using the software RepeatMasker. RepeatMasker replaces repetative and low complexity regions with Ns, to ensure that RNA seq dont align there. Using RepeatModeler a database of the sequences repetative families were created were <database_name>-families.fa is the main input used as a library in RepeatMasker. 
+In preperation for the structural annotation the polished assembly is masked using the software RepeatMasker. The genome was softmasked, meaning the bases in the repetative and low complexity regions are converted to lowercase letters while hardmasking would replace the same bases with Ns. 
+
+Before RepeatMasker was used, a database of repetitive families present in the assembly was created. The created database <database_name>-families.fa was later used as the libray in RepeatMasker. The flag -LTRStruct was used to specifically look for LTR elements in the genome and mask them, as they are otherwise easy to miss and moss genomes typically contain a large number of them. This makes the created library more complete and the genome masking more precise. 
+
+For RepeatMasker, the flag -nlow was used to avoid masking certain low complexity regions, as these are typically located between introns and exons and can be used to help identify the boundaries of exons and introns.
 
 RepeatMasker masked approxemately 3.5 Mbp which is 21.29% of the assembled genome. The most common type of repeats was retroelements specfifically LINE elemetns which was 7.63% of the assembly. RepeatMasker also found 1.01% of DNA transposons. No satellites or low complexity regions were identified. There was 5517 regions that could not be classified but were identified as repeat regions and was masked. 
 
@@ -243,6 +246,9 @@ The differential expression analysis were done using the R package DESeq2 it ana
 
 _Figure 4: Volcano plot with the 15 most differentially expressed genes labeled. Up regulated genes had a log2FoldChange > 1 and an adjusted p-value below 0.05. Down regulated genes had a log2FoldChange < -1 and an adjusted p-value below 0.05._
 
+Proteins were deemed to be upregulated if log2FoldChange > 1 or downregulated if log2FoldChange < -1 and the adjusted p-value was below 0.05, meaning that the expression was at least either doubled or halved in comparison to the control samples. In total, 430 proteins were differentially expressed, of which 226 were downregulated and 204 were upregulated.
+
+
 _Table 10: Functional annotation and expression profiles of the top 15 differentially expressed genes, with functional descriptions and COG categories assigned by eggNOG_
 
 | Gene ID | Name in volcano plot | Up or Down regulated | eggNOG description | e-value | COG category |
@@ -263,8 +269,7 @@ _Table 10: Functional annotation and expression profiles of the top 15 different
 | g1097 | NAM | Downregulated | No apical meristem (NAM) protein | 3.14e-77 | K |
 | g655 | NCS2 | Downregulated | nucleobase-ascorbate transporter | 0.0 | F |
 
-
-Two of the proteins had no matches in the database eggnog checked against, which was further investigated in the extra analysis. Based on the assigned COG categories a majority of the 15 top differentially expressed proteins are connected to transportation and the metabolism. Which is reasonable processes the moss would have to adapt during heat related stress. Amoung these 15 proteins there were also two heat chock proteins that were identified but these have very high e-values making this annoations obsolete. However, if you only take into account the function of the protein and the moss's environment, it is a very reasonable annotation as they both were upregulated.
+Two of the proteins had no matches in the database eggNOG checked against, which was further investigated in the supplementary analysis. Based on the assigned COG categories, a majority of the top 15 most differentially expressed proteins are connected to post-translational modification, transport, and metabolism. These are reasonable processes for the moss to adapt during heat related stress, as the cells most likely need to adjust their metabolism to conserve energy, modify their proteins, and redistribute them within the cell to adapt to the surrounding environment. Amoung these 15 proteins there were two heat chock proteins that were identified but both these have an e-value of 0.0 making this annoations obsolete. However, if you only take into account the function of the protein and the moss's surrpunding environment, it is a very reasonable annotation as they both were upregulated.
 
 
 <img width="712" height="593" alt="PCA_plot" src="https://github.com/user-attachments/assets/3c9c1378-b9c3-4109-979d-cad9888d3188" />
