@@ -100,10 +100,6 @@ My working directory will be structured as follows:
 
 ```
 Genome_Analysis_Project/
-├── data/
-│   ├── metadata/
-│   ├── raw/
-│   └── trimmed/
 │
 ├── code/
 │   ├── 01_preprocessing/
