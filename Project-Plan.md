@@ -10,7 +10,9 @@ The aim of this project is to assemble a part of the Niphotrichum japonicum geno
 # 2. Analysis and Softwares
 ## 2.1 Workflow
 
-<img src="https://github.com/user-attachments/assets/87683823-b48d-4984-92c0-2c8b2413ab5a" width="375">
+<img src="https://github.com/user-attachments/assets/224ef199-e9b1-46b7-a955-d460f3de6bf2" width="375">
+
+
 
 ## 2.2 Preprocessing 
 
@@ -82,8 +84,8 @@ I have made sure to have some extra time towards the end incase some activities 
 | 28/5 | 5/5|Annotation| eggNOGmapper |~ 20h (1 core)|
 | 5/5 | 8/5|Read Count| featureCounts |~ 16h per 6 RNA samples (1 cores)|
 | 8/5 | 11/5|Differential Expression Analysis | DeSeq2 (R package) |~ few minutes|
-| 13/5 | 15/5|Assembly Scaffolding | Yahs | ~ 2h (4cores)|
-| 16/5 | 20/5|Update and polish wiki|   |   |
+| 13/5 | 19/5|Extra analysis - hypothetical proteins | BlastP, InterProScan, AlphaFold, FoldSeek | |
+| 16/5 | 22/5|Update and polish wiki|   |   |
 |  |26/5 |Project Presentation|   |   |
 
 Based on the timetable above I have identified some time bottlenecks. 
