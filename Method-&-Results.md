@@ -311,7 +311,10 @@ _Table 11: Summary of the annotated hypthetical proteins_
 |g294.t1                     | FoldSeek (AFDB50) | Filamin repeat domain containing protein  | 2.79e-14|
 |g1542.t1                       | FoldSeek (AFDB50) | SUI1 domain-containing protein  | 7.93e-2|
 
-<img width="956" height="504" alt="11f3e7bb-c945-47a7-b6fb-15cf1f6eaed1" src="https://github.com/user-attachments/assets/4bcf497a-7403-4409-a7cf-6298eed39337" />
+
+<img width="760" height="429" alt="Skärmavbild 2026-05-22 kl  16 33 30" src="https://github.com/user-attachments/assets/404b18c0-43a1-47e3-aa6e-53f6b7b31d7a" />
+
+
 
 Figure 6: Functional annotation overview of total and differentially expressed (DE) proteins and the distribution of hypothetical proteins across the different stages, as well as the result of the additional atempts of functional annotation. 
 
