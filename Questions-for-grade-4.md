@@ -2,7 +2,11 @@
 
 1. How is the quality of your data?
 
-The quality of the reads were very good before trimming and became slightly better after trimming. The reverse reads were a little bit worse towards the end of the reads butstill had a good quality. Based on the QC the adapters normally found in the beginning of the reads had already been removed.
+The mean quality score remained Q34 or above for the entire length of the read pre trimming. As shown in the "Per base sequence quality" graph there were some variance between 120 - 140 bp, where the lowest phred score dropped to Q24. By removing some low quality bases the variance for ~120-130 bp were removed. Additionally, the quality variance between positions 130 and 135 bp decreased, raising the lower 10th percentile to a Phred score of Q27. 
+
+The reversed reads had a slightly lower mean quality towards the end of the read compared to the forward reads, and showed a larger variance where the lower 10th percentile boundary dropped to Q25 starting from the position ~85bp, pre trimming. Post trimming the reads the mean quality score remained the same, ~Q33 or above, while the variance between ~70-85 were removed and the 10th percentile boundary between ~85-94 were raised. 
+
+Based on the QC the adapters normally found in the beginning of the reads had already been removed.
 
 2. What can generate the “fails” in FastQC that you observe in your data? Can these
 cause any problems during subsequent analyses?
@@ -57,7 +61,8 @@ The mapping of illumina short reads against the long read assembly can give some
 
 9. How many contigs do you expect? How many do you obtain?
 
-I expected to get around 30 and i got 43 contigs. 
+The ideal number of contigs would be one, indicating I managed to assemble the entire chromosome with one continuous contig. However, I suspected that it would not be possible without scaffolding the contigs obtained from flye due to complex genomic structures such as repetative regions resulting in a fragmented assembly. I therefore anticipated that I would obtain a fragmented assembly consising of approximately 30 contigs. 
+I obtained 43 contigs which was more than expected but it supports my initial reasoning that the assembly would be fragmented. 
 
 10. Do you expect the same result between different assemblers, for the same data? If you tried different assemblers, what differences do you see in the result and why do you think that is?
 
@@ -81,7 +86,17 @@ The reference assembly is 16562260 bp, and my polished assembly is 16906993 bp. 
 
 14. Do you think your assembly is better/worse than the public one?
 
-I would say my assembly is worse than the public one since the public assembly have gone through more processing and most likely they have been able to rerun certain programs or processes several times to achieve the best possible result. They also have more knowledge and experience in the subject and have been able to make more conscious choices when it comes to parameters to include in the different slurms.
+By comparing my assembly with the reference assembly, they are very similar in length. My assembly is slightly longer than the reference, and assuming that the reference represents a "perfect" assembly, this could suggest that my assembly, for example, contains some elongated repetitive regions. However, since both the total length and GC content of my polished assembly are very similar to those of the reference genome, I would say that my assembly is of good quality. The most obvious difference is the number of contigs that the assemblies consist of. My assembly is made up of 43 contigs, while the reference consists of only one. This indicates that my assembly is of worse qulaity in terms of continuity. 
+A likely reason for this is that the reference assembly has undergone further processing such as scaffolding   that I did not perform on my assembly. 
+
+| Metric| Polished|Reference | 
+| :--- | :--- |:--- |
+| Total lenght | 16906993 |16562260| 
+| Nr contigs| 43 |1| 
+| N50 | 2078041 |16562260 | 
+| Largest contig| 5064073 |16562260| 
+| GC contig| 41.90%|41.76%| 
+
 
 ### Annotation
 
